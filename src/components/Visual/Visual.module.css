@@ -13,12 +13,15 @@
 	max-width: 42px;
 	max-height: 42px;
 	border-radius: 100px;
+	transition: all 0.3s ease;
 }
 
 .deactive {
 	background-color: gray;
+	transform: scale(1);
 }
 
 .active {
 	background-color: red;
+	transform: scale(1.2);
 }
