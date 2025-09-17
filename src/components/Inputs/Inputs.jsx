@@ -1,7 +1,6 @@
 import { useState } from 'react';
 
-export default function Inputs() {
-	const [bpm, setbpm] = useState(60);
+export default function Inputs({ bpm, setbpm }) {
 	const [isediting, setIsediting] = useState(false);
 
 	function valueHandler(val) {

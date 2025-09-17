@@ -1,4 +1,4 @@
-export default function Visual({ beatNum }) {
+export default function Visual({ beatNum, count }) {
 	return (
 		<div>
 			{[...Array(beatNum)].map((_, index) => (

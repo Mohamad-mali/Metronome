@@ -1,9 +1,9 @@
-import { useState } from 'react';
-
-export default function Control() {
-	const [isPlaying, setIsPlaying] = useState(false);
-	const [timeSign, setTimeSign] = useState(4);
-
+export default function Control({
+	isPlaying,
+	setIsPlaying,
+	timeSign,
+	setTimeSign,
+}) {
 	function handlerTS(e) {
 		setTimeSign(e.target.value);
 	}
