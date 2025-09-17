@@ -17,11 +17,11 @@
 }
 
 .deactive {
-	background-color: gray;
+	background-color: var(--secondry-color);
 	transform: scale(1);
 }
 
 .active {
-	background-color: red;
+	background-color: var(--primary-color);
 	transform: scale(1.2);
 }

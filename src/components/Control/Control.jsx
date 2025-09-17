@@ -1,3 +1,5 @@
+import styles from './Control.module.css';
+
 export default function Control({
 	isPlaying,
 	setIsPlaying,
@@ -29,8 +31,9 @@ export default function Control({
 	};
 
 	return (
-		<>
+		<div className={styles.container}>
 			<select
+				className={styles.sel}
 				value={soundChoice}
 				onChange={(e) => setSoundChoice(e.target.value)}
 			>
@@ -38,16 +41,20 @@ export default function Control({
 				<option value="hiHat">Hi-Hat</option>
 				<option value="claps">Claps</option>
 			</select>
-			<button onClick={() => setIsPlaying((prev) => !prev)}>
+			<button
+				className={styles.btn}
+				onClick={() => setIsPlaying((prev) => !prev)}
+			>
 				{isPlaying ? 'Stop' : 'Start'}
 			</button>
 			<input
 				type="number"
 				value={timeSign}
+				className={styles.pu}
 				onChange={handlerTS}
 				onKeyDown={handleKey}
 				onBlur={handleBlur}
 			/>
-		</>
+		</div>
 	);
 }

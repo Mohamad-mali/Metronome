@@ -1,5 +1,7 @@
 import { useState } from 'react';
 
+import styles from './Inputs.module.css';
+
 export default function Inputs({ bpm, setbpm }) {
 	const [isediting, setIsediting] = useState(false);
 
@@ -37,8 +39,8 @@ export default function Inputs({ bpm, setbpm }) {
 	};
 
 	return (
-		<>
-			<div>
+		<div className={styles.container}>
+			<div className={styles.inContainer}>
 				{isediting ? (
 					<input
 						type="number"
@@ -46,9 +48,11 @@ export default function Inputs({ bpm, setbpm }) {
 						onChange={handleInput}
 						onKeyDown={handleKey}
 						onBlur={handleBlur}
+						className={styles.pu}
 					/>
 				) : (
 					<span
+						className={styles.in}
 						onClick={() => {
 							setIsediting(true);
 						}}
@@ -57,17 +61,22 @@ export default function Inputs({ bpm, setbpm }) {
 					</span>
 				)}
 			</div>
-			<div>
-				<button onClick={decrease}>-</button>
+			<div className={styles.in2Container}>
+				<button className={styles.btn} onClick={decrease}>
+					-
+				</button>
 				<input
 					type="range"
 					min={40}
 					max={200}
 					value={bpm}
 					onChange={handleRange}
+					className={styles.slider}
 				/>
-				<button onClick={increase}>+</button>
+				<button className={styles.btn} onClick={increase}>
+					+
+				</button>
 			</div>
-		</>
+		</div>
 	);
 }

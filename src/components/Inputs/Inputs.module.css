@@ -1,0 +1,73 @@
+.container {
+	width: 100%;
+	padding: 5px;
+}
+
+.inContainer {
+	padding: 5px;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+}
+
+.pu[type='number'] {
+	appearance: none;
+	-moz-appearance: textfield;
+	-webkit-appearance: none;
+	border: none;
+	outline: none;
+	margin: 0;
+	padding: 0;
+	width: 120px;
+	height: 100px;
+	font-size: 80px;
+	text-align: center;
+}
+
+.pu[type='number']::-webkit-inner-spin-button,
+.pu[type='number']::-webkit-outer-spin-button {
+	-webkit-appearance: none;
+	margin: 0;
+}
+
+.pu {
+	color: var(--text-color);
+	background-color: var(--bg--color);
+	border: none;
+	outline: none;
+}
+
+.in {
+	margin: 4px 0;
+	font-size: 80px;
+	color: var(--text-color);
+}
+
+.in2Container {
+	margin: 10px 0px;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+}
+
+.btn {
+	background-color: var(--op-color);
+	color: var(--opText-color);
+	border: none;
+	border-radius: 15px;
+	font-size: 18px;
+	font-weight: bold;
+	width: 40px;
+	height: 40px;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	padding: 10px;
+	margin: 0px 8px;
+}
+
+.slider {
+	width: 70%;
+	max-width: 500px;
+	accent-color: var(--secondry-color);
+}
