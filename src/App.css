@@ -1,0 +1,29 @@
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+	font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+	/* outline: 1px solid red; */
+}
+
+:root {
+	--primary-color: #d67c1a;
+	--secondry-color: #a9a9a9;
+	--bg-color: #ddd;
+}
+
+body.dark {
+	--bg-color: #373737;
+	--op-color: #ddd;
+	--text-color: #fff;
+	--opText-color: #3c3c3c;
+	background-color: var(--bg-color);
+}
+
+body.light {
+	--bg-color: #ddd;
+	--op-color: #373737;
+	--text-color: #3c3c3c;
+	--opText-color: #fff;
+	background-color: var(--bg-color);
+}

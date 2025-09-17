@@ -1,9 +1,12 @@
-import './App.css';
 import { useState, useEffect, useRef } from 'react';
+
+import './App.css';
+import styles from './App.module.css';
 
 import Visual from './components/Visual/Visual.jsx';
 import Inputs from './components/Inputs/Inputs.jsx';
 import Control from './components/Control/Control.jsx';
+import Header from './components/Header/Header.jsx';
 
 function App() {
 	const [bpm, setbpm] = useState(60);
@@ -11,6 +14,7 @@ function App() {
 	const [timeSign, setTimeSign] = useState(4);
 	const [count, setCount] = useState(0);
 	const [soundChoice, setSoundChoice] = useState('metronome');
+	const [darkMode, setDarkMode] = useState(false);
 
 	const intervalIdRef = useRef(null);
 	const sounds = useRef({
@@ -18,6 +22,12 @@ function App() {
 		hiHat: new Audio('/Sounds/Sound2.mp3'),
 		claps: new Audio('/Sounds/Sound3.mp3'),
 	});
+
+	const toggleDarkMode = () => setDarkMode((prev) => !prev);
+
+	useEffect(() => {
+		document.body.className = darkMode ? 'dark' : 'light';
+	}, [darkMode]);
 
 	useEffect(() => {
 		if (intervalIdRef.current) {
@@ -50,16 +60,19 @@ function App() {
 
 	return (
 		<>
-			<Visual timeSign={timeSign} count={count} />
-			<Inputs bpm={bpm} setbpm={setbpm} />
-			<Control
-				isPlaying={isPlaying}
-				setIsPlaying={setIsPlaying}
-				timeSign={timeSign}
-				setTimeSign={setTimeSign}
-				soundChoice={soundChoice}
-				setSoundChoice={setSoundChoice}
-			/>
+			<Header isOn={darkMode} handleToggle={toggleDarkMode} />
+			<div className={styles.container}>
+				<Visual timeSign={timeSign} count={count} />
+				<Inputs bpm={bpm} setbpm={setbpm} />
+				<Control
+					isPlaying={isPlaying}
+					setIsPlaying={setIsPlaying}
+					timeSign={timeSign}
+					setTimeSign={setTimeSign}
+					soundChoice={soundChoice}
+					setSoundChoice={setSoundChoice}
+				/>
+			</div>
 		</>
 	);
 }
