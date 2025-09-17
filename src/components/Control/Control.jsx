@@ -3,6 +3,8 @@ export default function Control({
 	setIsPlaying,
 	timeSign,
 	setTimeSign,
+	soundChoice,
+	setSoundChoice,
 }) {
 	function handlerTS(e) {
 		const val = Number(e.target.value);
@@ -28,7 +30,14 @@ export default function Control({
 
 	return (
 		<>
-			<button> note select</button>
+			<select
+				value={soundChoice}
+				onChange={(e) => setSoundChoice(e.target.value)}
+			>
+				<option value="metronome">Metronome</option>
+				<option value="hiHat">Hi-Hat</option>
+				<option value="claps">Claps</option>
+			</select>
 			<button onClick={() => setIsPlaying((prev) => !prev)}>
 				{isPlaying ? 'Stop' : 'Start'}
 			</button>
