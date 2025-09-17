@@ -2,6 +2,11 @@ import { useState } from 'react';
 
 export default function Control() {
 	const [isPlaying, setIsPlaying] = useState(false);
+	const [timeSign, setTimeSign] = useState(4);
+
+	function handlerTS(e) {
+		setTimeSign(e.target.value);
+	}
 
 	return (
 		<>
@@ -9,7 +14,7 @@ export default function Control() {
 			<button onClick={() => setIsPlaying((prev) => !prev)}>
 				{isPlaying ? 'Stop' : 'Start'}
 			</button>
-			<button>no. beats</button>
+			<input type="number" value={timeSign} onChange={handlerTS} />
 		</>
 	);
 }
