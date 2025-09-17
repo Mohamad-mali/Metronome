@@ -10,11 +10,11 @@ export default function Inputs({ bpm, setbpm }) {
 	}
 
 	const handleInput = (e) => {
-		let val = e.target.value;
+		let val = Number(e.target.value);
 		setbpm(val);
 	};
 	const handleKey = (e) => {
-		let val = e.target.value;
+		let val = Number(e.target.value);
 		if (e.key === 'Enter') {
 			setIsediting(false);
 			setbpm(valueHandler(val));
