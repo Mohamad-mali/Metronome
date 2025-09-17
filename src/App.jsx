@@ -1,5 +1,5 @@
 import './App.css';
-import { useState } from 'react';
+import { useState, useEffect, useRef } from 'react';
 
 import Visual from './components/Visual/Visual.jsx';
 import Inputs from './components/Inputs/Inputs.jsx';
@@ -11,9 +11,34 @@ function App() {
 	const [timeSign, setTimeSign] = useState(4);
 	const [count, setCount] = useState(0);
 
+	const intervalIdRef = useRef(null);
+
+	useEffect(() => {
+		if (intervalIdRef.current) {
+			clearInterval(intervalIdRef.current);
+		}
+		const timing = (60 / bpm) * 1000;
+
+		if (isPlaying) {
+			intervalIdRef.current = setInterval(() => {
+				setCount((prevcount) => {
+					const newcount = (prevcount + 1) % timeSign;
+
+					return newcount;
+				});
+			}, timing);
+		}
+
+		return () => {
+			if (intervalIdRef.current) {
+				clearInterval(intervalIdRef.current);
+			}
+		};
+	}, [bpm, isPlaying, timeSign]);
+
 	return (
 		<>
-			<Visual beatNum={timeSign} count={count} />
+			<Visual timeSign={timeSign} count={count} />
 			<Inputs bpm={bpm} setbpm={setbpm} />
 			<Control
 				isPlaying={isPlaying}
