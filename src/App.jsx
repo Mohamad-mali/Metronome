@@ -10,8 +10,14 @@ function App() {
 	const [isPlaying, setIsPlaying] = useState(false);
 	const [timeSign, setTimeSign] = useState(4);
 	const [count, setCount] = useState(0);
+	const [soundChoice, setSoundChoice] = useState('metronome');
 
 	const intervalIdRef = useRef(null);
+	const sounds = useRef({
+		metronome: new Audio('/Sounds/Sound1.mp3'),
+		hiHat: new Audio('/Sounds/Sound2.mp3'),
+		claps: new Audio('/Sounds/Sound3.mp3'),
+	});
 
 	useEffect(() => {
 		if (intervalIdRef.current) {
@@ -24,6 +30,12 @@ function App() {
 				setCount((prevcount) => {
 					const newcount = (prevcount + 1) % timeSign;
 
+					const sound = sounds.current[soundChoice];
+					if (sound) {
+						sound.currentTime = 0;
+						sound.play();
+					}
+
 					return newcount;
 				});
 			}, timing);
@@ -34,7 +46,7 @@ function App() {
 				clearInterval(intervalIdRef.current);
 			}
 		};
-	}, [bpm, isPlaying, timeSign]);
+	}, [bpm, isPlaying, timeSign, soundChoice]);
 
 	return (
 		<>
@@ -45,6 +57,8 @@ function App() {
 				setIsPlaying={setIsPlaying}
 				timeSign={timeSign}
 				setTimeSign={setTimeSign}
+				soundChoice={soundChoice}
+				setSoundChoice={setSoundChoice}
 			/>
 		</>
 	);
