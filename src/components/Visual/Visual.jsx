@@ -1,8 +1,15 @@
-export default function Visual({ beatNum, count }) {
+import styles from './Visual.module.css';
+
+export default function Visual({ timeSign, count }) {
 	return (
-		<div>
-			{[...Array(beatNum)].map((_, index) => (
-				<div key={index} className={` ${count === index ? '' : ''}`}></div>
+		<div className={styles.containerBall}>
+			{[...Array(timeSign)].map((_, index) => (
+				<div
+					key={index}
+					className={`${styles.ball} ${
+						count === index ? styles.active : styles.deactive
+					}`}
+				></div>
 			))}
 		</div>
 	);
